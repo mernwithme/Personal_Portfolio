@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #f7f6f2;
+    --bg-surface: #ffffff;
+    --bg-subtle: #efede7;
+    --text-primary: #141413;
+    --text-secondary: #5c5b57;
+    --text-muted: #7a7872;
+    --border-subtle: #e3e0d7;
+    --border-strong: #cbc6ba;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: rgba(37, 99, 235, 0.08);
+    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    --shadow-hover: 0 10px 28px -12px rgba(20, 20, 19, 0.14), 0 2px 8px -2px rgba(20, 20, 19, 0.06);
+  }
+
+  .dark {
+    --bg-canvas: #111214;
+    --bg-surface: #181a1d;
+    --bg-subtle: #1f2226;
+    --text-primary: #f4f3ee;
+    --text-secondary: #a1a19a;
+    --text-muted: #767670;
+    --border-subtle: #272a2f;
+    --border-strong: #373b42;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-soft: rgba(59, 130, 246, 0.12);
+    --shadow-hover: 0 12px 30px -12px rgba(0, 0, 0, 0.55), 0 2px 8px -2px rgba(0, 0, 0, 0.35);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+/* Hairline architectural grid background utility */
+.bg-editorial-grid {
+  background-image: linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Accessible focus outline */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Editorial CSS Hover & Transition System */
+.hover-card {
+  position: relative;
+  transition:
+    transform 280ms var(--ease-editorial),
+    border-color 240ms ease,
+    box-shadow 280ms var(--ease-editorial),
+    background-color 240ms ease;
+}
+
+.hover-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms var(--ease-editorial);
+  border-top-left-radius: 0.75rem;
+  border-top-right-radius: 0.75rem;
+  pointer-events: none;
+}
+
+.hover-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+}
+
+.hover-card:hover::after {
+  transform: scaleX(1);
+}
+
+.hover-btn {
+  transition:
+    transform 220ms var(--ease-editorial),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 220ms var(--ease-editorial);
+}
+
+.hover-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -8px rgba(37, 99, 235, 0.35);
+}
+
+.hover-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.hover-btn .hover-icon-shift {
+  transition: transform 220ms var(--ease-editorial);
+}
+
+.hover-btn:hover .hover-icon-shift {
+  transform: translate(2px, -2px);
+}
+
+.hover-btn:hover .hover-icon-down {
+  transform: translateY(2px);
+}
+
+.hover-btn .hover-icon-down {
+  transition: transform 220ms var(--ease-editorial);
+}
+
+.hover-link {
+  position: relative;
+  transition: color 200ms ease;
+}
+
+.hover-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 260ms var(--ease-editorial);
+}
+
+.hover-link:hover {
+  color: var(--accent);
+}
+
+.hover-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.hover-chip {
+  transition:
+    transform 200ms var(--ease-editorial),
+    border-color 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.hover-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.hover-preview {
+  transition:
+    border-color 260ms ease,
+    transform 320ms var(--ease-editorial);
+}
+
+.group:hover .hover-preview {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-card,
+  .hover-card::after,
+  .hover-btn,
+  .hover-btn .hover-icon-shift,
+  .hover-btn .hover-icon-down,
+  .hover-link::after,
+  .hover-chip,
+  .hover-preview {
+    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .hover-card:hover,
+  .hover-btn:hover:not(:disabled),
+  .hover-chip:hover,
+  .group:hover .hover-preview,
+  .hover-btn:hover .hover-icon-shift,
+  .hover-btn:hover .hover-icon-down {
+    transform: none;
+  }
+}
